@@ -1,4 +1,4 @@
-ARG NODE_VERSION=24-slim
+ARG NODE_VERSION=26.13.1-slim
 
 # ── Stage 1: Install dependencies ──────────────────────────────────────────────
 FROM node:${NODE_VERSION} AS dependencies
