@@ -55,6 +55,14 @@ const nextConfig: NextConfig = {
   // Enable React strict mode for better development experience
   reactStrictMode: true,
 
+  // Static house visualisation lives in public/house (plain HTML, no locale routing)
+  async redirects() {
+    return [
+      { source: '/house', destination: '/house/index.html', permanent: false },
+      { source: '/house/', destination: '/house/index.html', permanent: false },
+    ];
+  },
+
   // Headers for security and performance
   async headers() {
     return [
