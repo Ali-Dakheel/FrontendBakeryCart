@@ -13,9 +13,9 @@ export function useCreateReview(productId: number) {
 
   return useMutation({
     mutationFn: (data: CreateReviewData) => createReview(productId, data),
-    onSuccess: () => {
+    onSuccess: (message) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.reviews.list(productId) });
-      toast.success("Review submitted successfully");
+      toast.success(message);
     },
     onError: () => {
       toast.error("Failed to submit review. You may have already reviewed this product.");

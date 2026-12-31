@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import createIntlMiddleware from 'next-intl/middleware';
 import { locales, defaultLocale } from './i18n.config';
+import { getSafeRedirectPath } from './lib/utils/redirect';
 
 const handleI18nRouting = createIntlMiddleware({
   locales,
@@ -42,9 +43,9 @@ export function proxy(request: NextRequest) {
   const isAuthRoute = authRoutes.includes(pathnameWithoutLocale);
 
   if (isAuthRoute && isAuthenticated) {
-    const redirectParam = request.nextUrl.searchParams.get('redirect');
-    const redirectUrl = redirectParam && redirectParam.startsWith('/')
-      ? new URL(`/${locale}${redirectParam}`, request.url)
+    const redirectPath = getSafeRedirectPath(request.nextUrl.searchParams.get('redirect'));
+    const redirectUrl = redirectPath
+      ? new URL(`/${locale}${redirectPath}`, request.url)
       : new URL(`/${locale}/`, request.url);
 
     return NextResponse.redirect(redirectUrl);

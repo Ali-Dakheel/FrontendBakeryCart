@@ -19,28 +19,30 @@ const nextConfig: NextConfig = {
   // Standalone output for Docker deployment (reduces image size significantly)
   output: 'standalone',
 
+  // sharp needs its libvips files at runtime, and Next.js does not copy them by itself.
+  // Without them the server sends every image at full size.
+  outputFileTracingIncludes: {
+    '/*': ['./node_modules/@img/**/*'],
+  },
+
   // Image Optimization
   images: {
     remotePatterns: [
-      {
-        protocol: 'http',
-        hostname: 'easybake.test',
-        pathname: '/storage/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'easybake.test',
-        pathname: '/storage/**',
-      },
+      // Placeholder images (placehold.co) skip the optimizer, so they need no entry here.
       {
         protocol: 'https',
         hostname: 'api.dakheel.site',
+        port: '',
         pathname: '/storage/**',
       },
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-      },
+      // Local backend, never allowed in production builds
+      ...(process.env.NODE_ENV === 'production'
+        ? []
+        : (['http', 'https'] as const).map((protocol) => ({
+            protocol,
+            hostname: 'easybake.test',
+            pathname: '/storage/**',
+          }))),
     ],
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],

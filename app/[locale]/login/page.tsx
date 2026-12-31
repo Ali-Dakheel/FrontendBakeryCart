@@ -11,6 +11,7 @@ import { useLogin } from "@/lib/hooks/useAuth";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { createLoginSchema, type LoginFormData } from "@/lib/schemas/auth";
+import { getSafeRedirectPath } from "@/lib/utils/redirect";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -20,7 +21,7 @@ export default function LoginPage() {
   const t = useTranslations();
 
   // proxy.ts stores the path without locale prefix (e.g. /checkout)
-  const redirectPath = searchParams.get('redirect');
+  const redirectPath = getSafeRedirectPath(searchParams.get('redirect'));
 
   // Validation schema with translated messages
   const loginSchema = createLoginSchema(t);

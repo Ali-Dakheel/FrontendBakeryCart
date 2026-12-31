@@ -11,11 +11,12 @@ import { useRegister } from "@/lib/hooks/useAuth";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { createRegisterSchema, type RegisterFormData } from "@/lib/schemas/auth";
+import { getSafeRedirectPath } from "@/lib/utils/redirect";
 
 export default function RegisterPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectPath = searchParams.get('redirect');
+  const redirectPath = getSafeRedirectPath(searchParams.get('redirect'));
   const register = useRegister();
   const t = useTranslations();
 

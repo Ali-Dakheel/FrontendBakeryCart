@@ -96,6 +96,7 @@ export default function WishlistPage() {
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                        unoptimized={item.product.image.includes("placehold.co")}
                       />
                     ) : (
                       <div className="h-full w-full flex items-center justify-center bg-sky/5">

@@ -25,13 +25,14 @@ export async function getProductReviews(productId: number, page = 1): Promise<Re
   return { data: reviews ?? [], stats: product_stats, meta };
 }
 
-export async function createReview(productId: number, data: CreateReviewData): Promise<Review> {
+export async function createReview(productId: number, data: CreateReviewData): Promise<string> {
   const response = await apiClient.post<ApiResponse<Review>>(
     `products/${productId}/reviews`,
     data
   );
   if (!response.data.data) throw new Error("Failed to create review");
-  return response.data.data;
+  // The message says whether the review still needs approval
+  return response.data.message ?? "Review submitted successfully";
 }
 
 export async function deleteReview(reviewId: number): Promise<void> {
