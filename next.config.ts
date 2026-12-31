@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
   // Without them the server sends every image at full size.
   outputFileTracingIncludes: {
     '/*': ['./node_modules/@img/**/*'],
+    '/house/*': ['./private/house/**/*'],
   },
 
   // Image Optimization
@@ -57,7 +58,7 @@ const nextConfig: NextConfig = {
   // Enable React strict mode for better development experience
   reactStrictMode: true,
 
-  // Static house visualisation lives in public/house (plain HTML, no locale routing)
+  // The villa pages are served by app/house, behind a password (HOUSE_PASSWORD)
   async redirects() {
     return [
       { source: '/house', destination: '/house/index.html', permanent: false },
